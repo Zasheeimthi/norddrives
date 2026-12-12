@@ -21,3 +21,4 @@
 - Made the detail photo edge-to-edge and tightened the specification panel and booking button.
 - Removed the showroom caption from vehicle details and reduced the booking button height to 34px beneath the price.
 - Aligned the detail booking button to the right of the price with responsive wrapping.
+- Reduced header and shared CTA sizes and made mobile hero actions fit their labels.

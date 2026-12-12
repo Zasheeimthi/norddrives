@@ -73,14 +73,14 @@ html{scroll-padding-top:72px}
 
 /* Campaign and navigation actions */
 .action{
- --disc:36px;
- display:inline-flex;align-items:center;justify-content:center;gap:18px;
- min-height:clamp(52px,4vw,64px);padding:7px 26px;
- border-radius:999px;font:650 clamp(14px,1.05vw,18px)/1.25 var(--body);
+ --disc:26px;
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ min-height:40px;padding:6px 16px;
+ border-radius:999px;font:650 clamp(13px,.95vw,15px)/1.25 var(--body);
  letter-spacing:-.015em;white-space:nowrap;
  transition:transform .32s,background-color .32s,color .32s,box-shadow .32s;
 }
-.action:has(.arrow){padding-inline:24px 8px}
+.action:has(.arrow){padding-inline:15px 6px}
 .primary{
  background:#ff4d4d;color:#111111;
  box-shadow:inset 0 1px 0 #ffffff5c,inset 0 -1px 0 #a6273140,0 5px 16px #ff4d4d16;
@@ -91,7 +91,7 @@ html{scroll-padding-top:72px}
  background:var(--carbon);color:white;border-radius:50%;
 }
 .action.book{border:1px solid #ffffff85;color:white;background:#0e0e1040;backdrop-filter:blur(8px)}
-.action.sandbox{--disc:30px;min-height:44px;font-size:14px;gap:14px;padding:6px 7px 6px 20px}
+.action.sandbox{--disc:23px;min-height:36px;font-size:13px;gap:8px;padding:4px 6px 4px 13px}
 .sandbox .arrow{rotate:-45deg}
 .action.more{display:flex;width:max-content;margin:44px auto 0;background:var(--carbon);color:white}
 .more .arrow{background:#ffffff20}
@@ -138,20 +138,20 @@ footer :is(button,a){transition:color .25s}
  .cartext>div button:last-child{padding-inline:12px}
 }
 @media(max-width:1050px){
- .action{--disc:32px;min-height:46px;font-size:13px;gap:10px;padding:6px 17px}
+ .action{--disc:24px;min-height:38px;font-size:13px;gap:10px;padding:6px 17px}
  .action:has(.arrow){padding-inline:17px 7px}
 }
 @media(max-width:640px){
- .action.sandbox{--disc:26px;min-height:38px;font-size:12px;gap:8px;padding:5px 6px 5px 13px}
+ .action.sandbox{--disc:20px;min-height:32px;font-size:12px;gap:6px;padding:4px 8px}
  .groups button{padding-inline:12px}
  .actions .action{padding-inline:10px;gap:7px}
  .actions .primary{padding-inline:14px 6px;justify-content:space-between}
 }
 @media(max-width:380px),(max-height:660px) and (max-aspect-ratio:11/10){
- .actions .action{--disc:28px;min-height:40px}
+ .actions .action{--disc:22px;min-height:36px;height:auto}
  .cartext>div button:first-child .arrow{display:none}
 }
 @media(max-width:360px){.action.sandbox .arrow{display:none}.action.sandbox{padding:6px 12px}}
 @media(max-height:550px) and (min-aspect-ratio:11/10){
- .actions .action,.action.sandbox{--disc:26px;min-height:38px;font-size:12px;padding-block:4px}
+ .actions .action,.action.sandbox{--disc:20px;min-height:32px;font-size:12px;padding-block:4px}
 }
