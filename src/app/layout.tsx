@@ -8,7 +8,7 @@ const description = 'Explore the NORDDRIVE demo to see how Merqora answers quest
 const site = process.env.NEXT_PUBLIC_SITE_URL;
 const image = {url:'/images/hero/m4-1672.webp',width:1672,height:941,alt:'NORDDRIVE digital showroom featuring a graphite BMW M4 Competition'};
 
-export const viewport: Viewport = {themeColor:'#08090b'};
+export const viewport: Viewport = {themeColor:'#0e0e10'};
 export const metadata: Metadata = {
   metadataBase:new URL(site || 'http://127.0.0.1:3010'),
   title,description,applicationName:'NORDDRIVE',

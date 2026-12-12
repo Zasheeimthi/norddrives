@@ -5,20 +5,20 @@
  color:#414751;font:650 13px/1.35 var(--body);letter-spacing:.012em;
  transition:color .2s;
 }
-#contact label:focus-within{color:#ac3b0b}
+#contact label:focus-within{color:#a62731}
 #contact label span{display:flex;align-items:baseline;gap:8px}
 #contact label small{font-size:12px;font-weight:400;letter-spacing:0}
 #contact :is(input,textarea,select),.filters select{
  display:block;min-width:0;margin:0;width:100%;border:1px solid #dce0e5;
- border-radius:10px;background-color:white;color:#15171b;
+ border-radius:10px;background-color:white;color:#1c1c20;
  padding:14px 16px;line-height:1.4;font-size:15px;font-weight:450;
  box-shadow:0 2px 4px #11182705;transition:border-color .2s,box-shadow .2s;
 }
-#contact :is(input,textarea)::placeholder{color:#78818e;font-weight:400}
+#contact :is(input,textarea)::placeholder{color:#626973;font-weight:400}
 #contact textarea{resize:vertical;min-height:104px}
 #contact :is(input,textarea,select):hover,.filters select:hover{border-color:#a5abb3}
 #contact :is(input,textarea,select):focus,.filters select:focus{
- outline:none;border-color:#e75b20;box-shadow:0 0 0 3px #ff5c1a21
+ outline:none;border-color:#a62731;box-shadow:0 0 0 3px #ff4d4d21
 }
 #contact form>small{font-size:12px;color:#565e69;opacity:1}
 .filters select{flex:1 1 135px;width:auto;min-height:48px;font-size:14px;font-weight:550}
@@ -46,10 +46,10 @@
   display:flex;align-items:center;gap:10px;padding:12px;min-height:44px;
   border-radius:8px;cursor:pointer;white-space:normal;
  }
- select option::checkmark{order:2;content:'✓';margin-left:auto;color:#c0430b;font-weight:700}
- select option:checked{color:#9c350b;background:#fff1e9;font-weight:650}
- select option:hover,select option:focus-visible{background:#f0f2f5;color:#15171b;outline:none}
- select option:focus-visible{box-shadow:inset 0 0 0 1px #ff8754}
+ select option::checkmark{order:2;content:'✓';margin-left:auto;color:#a62731;font-weight:700}
+ select option:checked{color:#a62731;background:#fff1f2;font-weight:650}
+ select option:hover,select option:focus-visible{background:#f0f2f5;color:#1c1c20;outline:none}
+ select option:focus-visible{box-shadow:inset 0 0 0 1px #ff7777}
 }
 @media(max-width:700px){
  #contact :is(input,textarea,select){font-size:16px}
@@ -60,7 +60,7 @@ html{scroll-padding-top:72px}
 .hero nav a[aria-current]:after,.hero nav a:focus-visible:after{transform:scaleX(1)}
 .hero header.solid{height:72px;background:#090a0c}
 .hero .panel nav a{border-bottom:1px solid #ffffff1f;padding:15px 0}
-.hero .panel nav a[aria-current]{color:#ff8855}
+.hero .panel nav a[aria-current]{color:#ff7777}
 .hero .panel nav a:after{bottom:0}
 @media(max-width:800px){
  html{scroll-padding-top:62px}
@@ -82,15 +82,15 @@ html{scroll-padding-top:72px}
 }
 .action:has(.arrow){padding-inline:24px 8px}
 .primary{
- background:#ff681f;color:#160b04;
- box-shadow:inset 0 1px 0 #ffffff5c,inset 0 -1px 0 #9d340a40,0 5px 16px #ff5c1a16;
+ background:#ff4d4d;color:#111111;
+ box-shadow:inset 0 1px 0 #ffffff5c,inset 0 -1px 0 #a6273140,0 5px 16px #ff4d4d16;
 }
 .arrow{flex:none;transition:rotate .32s,transform .32s,background .32s,color .32s}
 .action .arrow{
  width:var(--disc);height:var(--disc);padding:calc(var(--disc)*.24);
  background:var(--carbon);color:white;border-radius:50%;
 }
-.action.book{border:1px solid #ffffff85;color:white;background:#08090b40;backdrop-filter:blur(8px)}
+.action.book{border:1px solid #ffffff85;color:white;background:#0e0e1040;backdrop-filter:blur(8px)}
 .action.sandbox{--disc:30px;min-height:44px;font-size:14px;gap:14px;padding:6px 7px 6px 20px}
 .sandbox .arrow{rotate:-45deg}
 .action.more{display:flex;width:max-content;margin:44px auto 0;background:var(--carbon);color:white}
@@ -100,15 +100,16 @@ html{scroll-padding-top:72px}
 .action:disabled{cursor:progress;opacity:.75}
 .groups button{border-radius:999px;padding-inline:17px;font-weight:550}
 .groups button[aria-pressed=true]{display:inline-flex;gap:9px;align-items:center}
-.groups button[aria-pressed=true]:before{content:'';height:6px;width:6px;border-radius:50%;background:var(--orange)}
+.groups button[aria-pressed=true]:before{content:'';height:6px;width:6px;border-radius:50%;background:var(--accent)}
 .filters button{background:#edeff2;border:0}
 .cartext>div button,.service div button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;transition:color .25s,background .25s}
-.cartext>div button:last-child{background:var(--graphite);color:white;border-radius:999px;padding:9px 15px}
+.cartext>div button:first-child:hover{color:#a62731}
+.cartext>div button:last-child{background:var(--accent);color:var(--carbon);border-radius:6px;padding:6px 12px;min-height:36px}
 .cartext .arrow:not(.action .arrow),.service .arrow{width:16px}
 .cartext>div button:first-child .arrow{rotate:-45deg}
 .heart,.details .close,.switches button,.service>button span,.hero .close{transition:transform .28s,background-color .28s,color .28s,box-shadow .28s}
-.heart,.details .close,.hero .close{box-shadow:0 4px 12px #08090b18}
-.heart[aria-pressed=true]{background:#fff3ec}
+.heart,.details .close,.hero .close{box-shadow:0 4px 12px #0e0e1018}
+.heart[aria-pressed=true]{background:#fff1f2}
 .switches button{width:48px;height:48px}
 .switches button:first-child .arrow{rotate:180deg}
 .service>button span,.lifestyles .arrow,.hero .close{
@@ -122,11 +123,11 @@ html{scroll-padding-top:72px}
 footer :is(button,a){transition:color .25s}
 @media(hover:hover){
  .action:not(:disabled):hover{transform:translateY(-2px)}
- .primary:hover{background:#ff803f;box-shadow:0 8px 24px #ff5c1a38}
+ .primary:hover{background:#ff7777;box-shadow:0 8px 24px #ff4d4d38}
  .book:hover{background:white;color:var(--carbon)}
  .primary:hover .arrow{background:white;color:black}
  .sandbox:hover .arrow,.lifestyles button:hover .arrow{rotate:0deg}
- .more:hover .arrow,.lifestyles button:hover .arrow,.cartext>div button:last-child:hover,.service>button:hover span{background:var(--orange);color:#090909}
+ .more:hover .arrow,.lifestyles button:hover .arrow,.cartext>div button:last-child:hover,.service>button:hover span{background:var(--accent);color:#090909}
  .heart:hover,.switches button:hover{transform:scale(1.08)}
  .close:hover{transform:rotate(90deg)}
  .service div button:hover .arrow{transform:translateX(4px)}

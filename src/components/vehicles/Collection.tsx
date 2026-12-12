@@ -32,11 +32,6 @@ export function Collection({start,book}:{start:string;book:(id:string)=>void}){
    && fields.every(k=>!filters[k]||String(v[k])===filters[k])
    && (!filters.price||v.price<=Number(filters.price)));
  const photo=(v:Car)=><Image unoptimized width={555} height={344} src={'/images/vehicles/'+v.id+'.webp'} alt={v.brand+' '+v.model}/>;
- const details=(v:Car)=><>
-    <h3>{v.brand} {v.model}</h3>
-    <p>{v.year} · {v.km?v.km.toLocaleString('en-US')+' km':'New'} · {v.fuel} · {v.transmission}</p>
-    <strong>{money(v.price)}</strong>
- </>;
  return <section className="pad light" id="cars" data-group={group}>
    <div className="kicker">NORDDRIVE · Buyer demo</div>
    <div className="intro"><h2>Explore sample<br/>inventory<em>.</em></h2><p>Filter by budget or fuel, save a car and preview a test drive request. These sample listings are separate from the dealer sandbox.</p></div>
@@ -54,20 +49,47 @@ export function Collection({start,book}:{start:string;book:(id:string)=>void}){
    <span className="sr-only" aria-live="polite">{results.length} vehicles</span>
    <div className="cars">{results.slice(0,all?undefined:6).map(v=>
     <article key={v.id+group+JSON.stringify(filters)}>
-      <div className="carphoto">{photo(v)}</div>
+      <div className="carphoto">{photo(v)}<span className="car-year">{v.year} <span aria-hidden="true">/</span> {v.km ? 'Pre-owned' : 'New'}</span></div>
       <button className="heart" aria-label={'Save '+v.model} aria-pressed={saved.includes(v.id)} onClick={()=>save(v.id)}><svg width="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7" fill={saved.includes(v.id)?'currentColor':'none'}><path d="M12 21 3 12C-3 5 6-2 12 5c6-7 15 0 9 7Z"/></svg></button>
-      <div className="cartext">{details(v)}
+      <div className="cartext">
+       <span className="car-make">{v.brand}</span>
+       <h3><span className="sr-only">{v.brand} </span>{v.model}</h3>
+       <dl className="car-specs">
+         <div><dt>Mileage</dt><dd>{v.km.toLocaleString('en-US')} km</dd></div>
+         <div><dt>Fuel</dt><dd>{v.fuel}</dd></div>
+         <div><dt>Gearbox</dt><dd>{v.transmission}</dd></div>
+       </dl>
+       <strong className="car-price">{v.price.toLocaleString('en-US')} <small>SEK</small></strong>
        <div><button onClick={()=>{select(v);modal.current?.showModal()}}>View Details <Arrow/></button>
        <button onClick={()=>book(v.id)}>Book Test Drive <Arrow/></button></div>
       </div>
     </article>)}</div>
     {!results.length&&<p className="py-8">{group==='Saved'&&!saved.length?'Use the heart on a vehicle to save it here.':'No matches. Reset your filters to see every car.'}</p>}
     {results.length>6&&<button className="action more" aria-expanded={all} onClick={()=>setAll(!all)}>{all?'Show fewer':'View All Vehicles'}<Arrow/></button>}
-    <dialog ref={modal} className="details" aria-label="Vehicle details">
-      <button className="close" aria-label="Close" onClick={()=>modal.current?.close()}>×</button>
-      {photo(selected)}<div className="cartext">{details(selected)}
-      <p>{selected.body} · {selected.km?'Pre-owned':'New'} · Stockholm showroom</p>
-      <button className="action primary" onClick={()=>{modal.current?.close();book(selected.id)}}>Book a Test Drive <Arrow/></button></div>
+    <dialog ref={modal} className="details" aria-labelledby="vehicle-title">
+      <button className="close" aria-label="Close vehicle details" onClick={()=>modal.current?.close()}>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div className="vehicle-layout">
+        <div className="vehicle-portrait">
+          {photo(selected)}
+        </div>
+        <div className="vehicle-sheet">
+          <header>
+            <div className="vehicle-series">{selected.brand} <span aria-hidden="true">/</span> {selected.body}</div>
+            <h3 id="vehicle-title"><span className="sr-only">{selected.brand} </span>{selected.model}</h3>
+          </header>
+          <dl className="vehicle-specs">
+            {Object.entries({'Model year':selected.year,Condition:selected.km?'Pre-owned':'New',Mileage:selected.km.toLocaleString('en-US')+' km',Fuel:selected.fuel,Transmission:selected.transmission}).map(([label,value])=>(
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+          <div className="vehicle-booking">
+            <div className="vehicle-price">{selected.price.toLocaleString('en-US')} <span>SEK</span></div>
+            <button className="action primary" onClick={()=>{modal.current?.close();book(selected.id)}}>Book a Test Drive <Arrow/></button>
+          </div>
+        </div>
+      </div>
     </dialog>
  </section>
 }

@@ -50,7 +50,7 @@ export function Scheduling(){
    </div>
    <div className="booking-chat">
      <div className="preview-title">
-       <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#ff681f"/><path d="M11 23v-10h14v10h-8l-4 3v-3zM15 18h6" fill="none" stroke="#111" strokeWidth="1.7" strokeLinejoin="round"/></svg>
+       <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#ff4d4d"/><path d="M11 23v-10h14v10h-8l-4 3v-3zM15 18h6" fill="none" stroke="#111" strokeWidth="1.7" strokeLinejoin="round"/></svg>
        <strong>Merq</strong><span>Chat demo</span>
      </div>
      <div className="bubble">Can I try the BMW M4 on Tuesday?</div>

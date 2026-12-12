@@ -38,23 +38,33 @@ Currency: SEK
 Create an original, minimalist automotive wordmark with a custom
 geometric symbol.
 
-Color palette:
+### Carbon & Signal Red
 
-- Carbon Black: #08090B
-- Midnight Graphite: #15171B
-- Electric Orange: #FF5C1A
-- Arctic White: #F7F8FA
-- Metallic Silver: #A6ABB3
-- Pure White: #FFFFFF
+Use Carbon (#0E0E10) for the main background, Bright White (#F2F2F2) for text, Signal Red (#FF4D4D) for primary actions, and Gunmetal (#1C1C20) for raised surfaces. Aim for a 60/25/10/5 visual balance across these roles. Use #111111 labels on Signal Red buttons and a deeper red (#A62731) for accent text on light surfaces.
 
-Typography:
+### WCAG 2.2 Typography Guidelines
 
-- Headings: Space Grotesk or Manrope
-- Body: Inter
-- Oversized editorial typography
-- Tight letter spacing
-- Bold, confident headlines
-- Minimal supporting text
+Use Manrope for headings and Inter for body text, vehicle specifications and controls. These are NORDDRIVE design choices. Use the following WCAG 2.2 Level A and AA criteria to review how people find, read and use that text.
+
+#### Headings, labels and actions
+
+- **Heading hierarchy.** Give each section a heading that describes its purpose. Mark the inventory as a section heading and each vehicle name as a subordinate heading so screen reader users can browse the collection by heading. [1.3.1 A](https://www.w3.org/TR/WCAG22/#info-and-relationships), [2.4.6 AA](https://www.w3.org/TR/WCAG22/#headings-and-labels)
+- **Link purpose and accessible names.** Make a vehicle link's destination clear from its wording or its programmatically associated context. If the visible link reads "View details", an accessible name such as "View details for BMW M4 Competition" preserves the words a voice-control user sees. [2.4.4 A](https://www.w3.org/TR/WCAG22/#link-purpose-in-context), [2.5.3 A](https://www.w3.org/TR/WCAG22/#label-in-name)
+- **Field labels and error messages.** Keep "Preferred test drive date" visible after a date is entered. If the form rejects a past date, identify the field and explain the correction in text, for example, "Preferred test drive date must be today or later." [3.3.1 A](https://www.w3.org/TR/WCAG22/#error-identification), [3.3.2 A](https://www.w3.org/TR/WCAG22/#labels-or-instructions), [3.3.3 AA](https://www.w3.org/TR/WCAG22/#error-suggestion)
+
+#### Text over color and photography
+
+- **Text contrast.** Use a minimum contrast ratio of 4.5:1 for ordinary text. The minimum is 3:1 for large text, starting at 18 pt regular or 14 pt bold. Measure button labels against their fill and hero text against the background immediately behind the letters at each crop. [1.4.3 AA](https://www.w3.org/TR/WCAG22/#contrast-minimum)
+- **Meaning beyond color.** Underline links within body copy. Pair a selected filter's color change with a visible checkmark or text label so readers can identify the active filter without distinguishing red from gray. [1.4.1 A](https://www.w3.org/TR/WCAG22/#use-of-color)
+- **Live text.** Set campaign headlines and vehicle prices in HTML so readers can resize and restyle them. Keep photography and lettering on separate layers. The NORDDRIVE wordmark may remain a graphic. [1.4.5 AA](https://www.w3.org/TR/WCAG22/#images-of-text)
+
+#### Resizing, reflow and spacing
+
+| Check | How to verify |
+| --- | --- |
+| **Text resizing** | Enlarge text to 200%. Open a vehicle detail dialog and complete the booking form. All information and actions must remain available, including the price, error messages and submit button. [1.4.4 AA](https://www.w3.org/TR/WCAG22/#resize-text) |
+| **Reflow and reading order** | At a viewport width of 320 CSS pixels, read the inventory and booking form using vertical scrolling alone. When cards stack, each model name must remain associated with its own specifications, price and actions in reading order. [1.4.10 AA](https://www.w3.org/TR/WCAG22/#reflow), [1.3.2 A](https://www.w3.org/TR/WCAG22/#meaningful-sequence) |
+| **User-defined text spacing** | Apply all four overrides together, leaving other styles intact. Set line height to 1.5 times the font size, space after paragraphs to 2em, letter spacing to 0.12em and word spacing to 0.16em. Verify that readers can still reach every label, value and action. These values test the layout's ability to accommodate a reader's settings. [1.4.12 AA](https://www.w3.org/TR/WCAG22/#text-spacing) |
 
 Visual direction:
 

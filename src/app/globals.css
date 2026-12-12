@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --carbon:#08090B;
-  --graphite:#15171B;
-  --orange:#FF5C1A;
-  --arctic:#F7F8FA;
+  --carbon:#0e0e10;
+  --graphite:#1c1c20;
+  --accent:#ff4d4d;
+  --arctic:#f2f2f2;
   --silver:#A6ABB3;
   --white:#FFFFFF;
   --display:"Manrope Variable",sans-serif;
@@ -16,7 +16,7 @@
 }
 body {background:var(--carbon);color:var(--arctic);font-family:var(--body)}
 h1,h2,h3 {font:750 clamp(2rem,6vw,7rem)/1.05 var(--display);letter-spacing:-.055em}
-:focus-visible {outline:3px solid var(--orange);outline-offset:5px}
+:focus-visible {outline:3px solid var(--accent);outline-offset:5px}
 @media(prefers-reduced-motion:no-preference) {
   html {scroll-behavior:smooth}
   .media-track {height:var(--distance)}

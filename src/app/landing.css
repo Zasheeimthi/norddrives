@@ -1,7 +1,8 @@
 .pad{padding:clamp(62px,8vw,150px) 6vw}
 .light,.details{background:var(--arctic);color:var(--carbon);color-scheme:light}
 .pad h2{font-size:clamp(38px,5.3vw,102px);margin:24px 0;line-height:1.03;text-wrap:balance}
-.pad em{font-style:normal;color:var(--orange)}
+.pad em{font-style:normal;color:var(--accent)}
+.light.pad em,.light .pad em{color:#a62731}
 .pad p,.details p{opacity:.78;line-height:1.65;text-wrap:pretty}
 .split{display:grid;grid-template-columns:1fr 1fr;align-items:center}
 .split>*{min-width:0}
@@ -22,23 +23,54 @@
 .groups button:last-child{margin-left:auto}
 .filters select{flex:1;min-width:130px;background:white;cursor:pointer}
 .filters{margin-bottom:36px}
-.filters button:hover{background:var(--orange);color:black}
-.cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.cars article{background:white;position:relative;overflow:hidden;border-radius:8px;transition:box-shadow .4s}
+.filters button:hover{background:var(--accent);color:black}
+.cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cars article{display:flex;flex-direction:column;background:white;color:var(--carbon);position:relative;overflow:hidden;border:1px solid #dedee1;border-radius:10px;box-shadow:0 2px 5px #0e0e1008;transition:box-shadow .35s,transform .35s}
+.car-year{position:absolute;bottom:10px;left:12px;background:white;color:var(--carbon);padding:3px 8px;border-radius:3px;font-size:.73rem;font-weight:600}
+.car-year span{color:#a62731;margin-inline:4px}
+.car-make{display:flex;align-items:center;gap:9px;font-size:.72rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:#53535b}
+.car-make:before{content:"";width:20px;height:2px;background:var(--accent)}
+.car-specs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 12px}
+.car-specs dt{font-size:.72rem;color:#565660}
+.car-specs dd{font-size:.9rem;font-weight:550}
+.car-price small{font:550 .74rem var(--body);letter-spacing:.07em;color:#565660}
 .cars article:hover{box-shadow:0 16px 36px #13151a18}
-.carphoto{overflow:hidden}
+.carphoto{position:relative;overflow:hidden}
 .carphoto img,.details img{width:100%;transition:transform .65s}
 article:hover img{transform:scale(1.05)}
 .heart,.details .close,.switches button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;position:absolute;top:14px;right:14px;background:white;color:black;font-size:23px}
-.heart[aria-pressed=true],.heart:hover{color:#d3430b}
-.cartext{padding:clamp(16px,1.8vw,35px)}
-.cartext h3,#contact h3{font-size:clamp(21px,1.8vw,34px);letter-spacing:-.04em}
+.heart[aria-pressed=true],.heart:hover{color:#a62731}
+.cartext{background:#fff;color:var(--carbon);color-scheme:light;padding:14px 16px;display:flex;flex-direction:column;flex:1}
+.cartext h3{margin-top:2px;font-size:clamp(1.22rem,1.6vw,1.55rem);letter-spacing:-.04em}
+#contact h3{font-size:clamp(21px,1.8vw,34px);letter-spacing:-.04em}
 .cartext p{font-size:14px;margin:12px 0 23px}
-.cartext strong{font:750 21px var(--display)}
-.cartext>div{margin-top:22px;border-top:1px solid #ddd;padding-top:18px;gap:10px;font-size:clamp(12px,1vw,16px);font-weight:600}
-.cartext>div button:hover,.service div button:hover,footer a:hover,footer button:hover{color:#e55011}
-.details{margin:auto;width:min(92vw,540px);border-radius:8px}
-.details::backdrop{background:#040509cd}
+.cartext strong{margin-top:auto;font:650 clamp(1.25rem,1.55vw,1.6rem) var(--display);letter-spacing:-.04em}
+.cartext>div{margin-top:10px;flex-wrap:wrap;border-top:1px solid #e4e4e7;padding-top:8px;gap:10px;font-size:clamp(12px,1vw,16px);font-weight:600}
+.cartext>div button:hover,.service div button:hover,footer a:hover,footer button:hover{color:#a62731}
+.details{margin:auto;width:min(94vw,1060px);max-height:90dvh;padding:0;border:0;border-radius:16px;overflow:auto;overscroll-behavior:contain;box-shadow:0 26px 100px #0006}
+.vehicle-layout{display:grid;grid-template-columns:1.25fr 1fr}
+.vehicle-portrait{position:relative;isolation:isolate;min-width:0;background:var(--graphite);overflow:hidden}
+.vehicle-portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.vehicle-sheet{padding:clamp(20px,2vw,30px);min-width:0;background:white}
+.vehicle-series{font-size:.76rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase;padding-right:44px}
+.vehicle-series span{color:#a62731;margin-inline:.35em}
+.vehicle-sheet h3{font-size:clamp(1.6rem,2.2vw,2.2rem);line-height:1.06;letter-spacing:-.05em;margin:6px 0 14px}
+.vehicle-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding-block:12px;border-block:1px solid #ccc}
+.vehicle-specs dt,.vehicle-price span{font-size:.8rem;color:#505056}
+.vehicle-specs dd{font-weight:600;margin-top:3px}
+.vehicle-booking{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:14px}
+.vehicle-booking .action{margin-inline-start:auto}
+.vehicle-price{font:700 1.55rem/1.2 var(--display);letter-spacing:-.035em}
+.vehicle-price span{letter-spacing:.04em}
+.details .action.primary{--disc:20px;width:fit-content;max-width:100%;min-height:34px;padding:4px 7px 4px 10px;gap:6px;border-radius:6px;font-size:.8125rem;white-space:normal}
+.details .close{z-index:1}
+@media(max-width:740px){
+ .details{width:min(94vw,480px)}
+ .vehicle-layout{display:block}
+ .vehicle-sheet{padding:18px 20px}
+ .vehicle-portrait{aspect-ratio:555/344}
+}
+.details::backdrop{background:#0e0e10bc;backdrop-filter:blur(6px)}
 .film{min-height:92svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .film:before,.lifestyles button:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030507ed,transparent 85%),linear-gradient(transparent 40%,#040608ad)}
 .film .action{margin-top:30px}
@@ -57,16 +89,16 @@ article:hover img{transform:scale(1.05)}
 .service small{font:500 13px var(--body);letter-spacing:.06em}
 .service div{padding:0 0 24px 36px;animation:enter .35s}
 .service div button{font-weight:650;margin-top:16px}
-.service>button:hover,.service>button[aria-expanded=true] span{color:#bf400a}
+.service>button:hover,.service>button[aria-expanded=true] span{color:#a62731}
 .reviews{background:var(--graphite)}
 .slides{display:flex;overflow:hidden}
 .slides blockquote{flex:0 0 100%;transition:transform .55s}
-.slides span{color:var(--orange);letter-spacing:.15em}
+.slides span{color:var(--accent);letter-spacing:.15em}
 .slides p{font:500 clamp(21px,2vw,40px)/1.36 var(--display);letter-spacing:-.025em;margin:22px 0;opacity:1}
 .slides cite{font-size:14px;color:var(--silver);font-style:normal}
 .switches{display:flex;gap:10px;margin-top:32px}
 .switches button{position:static;border:1px solid #ffffff66;color:white;background:none}
-.switches button:hover{background:var(--orange);color:black}
+.switches button:hover{background:var(--accent);color:black}
 #contact form{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:32px;font-size:14px}
 #contact label{min-width:0}
 #contact :is(label:last-of-type,small,button){grid-column:1/-1}
@@ -97,7 +129,7 @@ article:hover img{transform:scale(1.05)}
  .film:before{background:linear-gradient(transparent,#030507ef)}
  .lifestyles button{height:62vw;font-size:11px;padding:3vw}
  .lifestyles strong{font-size:clamp(17px,4.6vw,28px)}
- .lifestyles button:before{background:linear-gradient(#08090b66,transparent 35%,#08090bfa)}
+ .lifestyles button:before{background:linear-gradient(#0e0e1066,transparent 35%,#0e0e10fa)}
 }
 @media(max-width:660px){
  .cars{grid-template-columns:1fr}
@@ -111,10 +143,10 @@ article:hover img{transform:scale(1.05)}
 .intro p{max-width:37ch}
 .handoff{display:grid;gap:20px;margin:32px 0}
 .handoff li{display:flex;gap:18px}
-.handoff li>span{color:var(--orange);font:650 14px var(--display);padding-top:3px}
+.handoff li>span{color:var(--accent);font:650 14px var(--display);padding-top:3px}
 .handoff p{margin-top:4px;max-width:42ch}
 .feature-link{display:inline-flex;align-items:center;gap:10px;font-weight:650;margin-top:18px}
-.feature-link:hover{color:#af3806}
+.feature-link:hover{color:#a62731}
 .slides blockquote>div{color:#d1d5dc;line-height:1.65}
 .reveal h2{font-size:clamp(36px,4.8vw,86px)}
 @media(max-width:460px){.pitch p{font-size:14px;line-height:1.42}.pitch h1{font-size:min(12vw,7.6svh)}}

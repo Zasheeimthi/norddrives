@@ -4,7 +4,7 @@
  padding-block:clamp(78px,7vw,140px);background:#090a0c;
 }
 .showcase .backdrop{z-index:-2;object-fit:cover;object-position:center 52%}
-.showcase:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06080bf7 0%,#08090bd9 31%,#0a0b0e42 85%),linear-gradient(transparent 55%,#05060890)}
+.showcase:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06080bf7 0%,#0e0e10d9 31%,#0a0b0e42 85%),linear-gradient(transparent 55%,#05060890)}
 .showcase h2{font-size:clamp(44px,5.1vw,94px);font-weight:680;margin:28px 0 22px;line-height:1.03}
 .feature-copy p{font-size:clamp(16px,1.18vw,22px);line-height:1.65;max-width:41ch;opacity:1;color:#d0d3d9}
 .feature-copy .action{margin-top:34px}
@@ -27,10 +27,10 @@
 .lead .elapsed{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lead svg{flex:none;transition:rotate .3s}
 .lead [aria-expanded=true] svg{rotate:180deg}
-.lead button:hover b,.lead button:hover svg{color:#b43b08}
+.lead button:hover b,.lead button:hover svg{color:#a62731}
 .lead-detail{padding:16px 18px;background:#f0f2f5;border-radius:12px;margin-bottom:18px;animation:enter .3s both}
-.lead-detail span{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650;color:#a23809}
-.lead-detail span:before{content:'';background:var(--orange);width:7px;height:7px;border-radius:50%}
+.lead-detail span{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650;color:#a62731}
+.lead-detail span:before{content:'';background:var(--accent);width:7px;height:7px;border-radius:50%}
 .lead-detail blockquote{margin:9px 0;line-height:1.5}
 .lead-detail strong{font-size:13px;color:#505763;font-weight:550}
 .scheduling .feature-copy{order:2}
@@ -43,8 +43,8 @@
 .answer{margin-block:14px 20px;background:#292d34;border-bottom-left-radius:3px}
 .slots{display:flex;gap:10px}
 .slots button{flex:1;padding:12px 0;border:1px solid #ffffff45;border-radius:10px;font-weight:600;font-variant-numeric:tabular-nums;transition:.25s}
-.slots button:hover{border-color:var(--orange)}
-.slots button[aria-pressed=true]{background:#ff742e;color:#121212;border-color:transparent}
+.slots button:hover{border-color:var(--accent)}
+.slots button[aria-pressed=true]{background:#ff7777;color:#121212;border-color:transparent}
 .booking-status{margin-top:18px;text-align:center;font-size:13px;color:#c0c4cd}
 .booking-status span{display:block;color:#ffab78;animation:enter .3s both}
 @media(max-width:1000px){

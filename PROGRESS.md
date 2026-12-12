@@ -14,3 +14,10 @@
 - NORDDRIVE is the fictional buyer demo. The English landing page now explains Merqora, inventory sync, chat bookings, lead routing and dealer analytics. Sample chat and FAQs replace placeholder metrics and testimonials.
 - Try Sandbox opens the public sandbox. Dealer login keeps the protected overview link. No actual account data is embedded. The local form remains illustrative.
 - Verified the public lead-to-calendar flow, responsive hero at 320, 390 and 1440px, six feature destinations, FAQ controls, production build, lint and types. Demo metadata still disables indexing until approved for launch.
+
+- Applied the Carbon & Signal Red palette and added criterion-linked typography guidance and search keywords to AGENTS.md.
+- Redesigned the inventory cards with Carbon surfaces, labeled specifications, and Signal Red booking actions.
+- Updated inventory cards with compact white surfaces, high-contrast specifications and smaller booking controls.
+- Made the detail photo edge-to-edge and tightened the specification panel and booking button.
+- Removed the showroom caption from vehicle details and reduced the booking button height to 34px beneath the price.
+- Aligned the detail booking button to the right of the price with responsive wrapping.
