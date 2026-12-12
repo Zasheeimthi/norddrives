@@ -1,0 +1,156 @@
+/* Form controls share a light surface and visible keyboard focus. */
+#contact form{gap:24px 20px}
+#contact label{
+ display:flex;flex-direction:column;gap:9px;
+ color:#414751;font:650 13px/1.35 var(--body);letter-spacing:.012em;
+ transition:color .2s;
+}
+#contact label:focus-within{color:#ac3b0b}
+#contact label span{display:flex;align-items:baseline;gap:8px}
+#contact label small{font-size:12px;font-weight:400;letter-spacing:0}
+#contact :is(input,textarea,select),.filters select{
+ display:block;min-width:0;margin:0;width:100%;border:1px solid #dce0e5;
+ border-radius:10px;background-color:white;color:#15171b;
+ padding:14px 16px;line-height:1.4;font-size:15px;font-weight:450;
+ box-shadow:0 2px 4px #11182705;transition:border-color .2s,box-shadow .2s;
+}
+#contact :is(input,textarea)::placeholder{color:#78818e;font-weight:400}
+#contact textarea{resize:vertical;min-height:104px}
+#contact :is(input,textarea,select):hover,.filters select:hover{border-color:#a5abb3}
+#contact :is(input,textarea,select):focus,.filters select:focus{
+ outline:none;border-color:#e75b20;box-shadow:0 0 0 3px #ff5c1a21
+}
+#contact form>small{font-size:12px;color:#565e69;opacity:1}
+.filters select{flex:1 1 135px;width:auto;min-height:48px;font-size:14px;font-weight:550}
+.filters button{border-radius:10px}
+.filters select,#contact select{
+ appearance:none;cursor:pointer;padding-right:38px;text-overflow:ellipsis;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23414953' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 14px center;
+}
+@supports (appearance:base-select){
+ #contact select,.filters select,select::picker(select){appearance:base-select}
+ #contact select,.filters select{display:flex;align-items:center;background-image:none;padding-right:15px}
+ select::picker-icon{
+  content:'';width:8px;height:8px;flex:none;margin:-4px 3px 0 auto;
+  border:solid #454d59;border-width:0 1.6px 1.6px 0;rotate:45deg;transition:rotate .2s;
+ }
+ select:open::picker-icon{rotate:225deg;margin-top:4px}
+ select::picker(select){
+  margin-block:6px;padding:6px;max-height:min(350px,45dvh);
+  background:white;color:#17191f;border:1px solid #e3e6eb;
+  border-radius:13px;box-shadow:0 16px 44px #11182720,0 3px 9px #1118270a;
+  font:500 14px/1.4 var(--body);color-scheme:light;
+ }
+ select option{
+  display:flex;align-items:center;gap:10px;padding:12px;min-height:44px;
+  border-radius:8px;cursor:pointer;white-space:normal;
+ }
+ select option::checkmark{order:2;content:'✓';margin-left:auto;color:#c0430b;font-weight:700}
+ select option:checked{color:#9c350b;background:#fff1e9;font-weight:650}
+ select option:hover,select option:focus-visible{background:#f0f2f5;color:#15171b;outline:none}
+ select option:focus-visible{box-shadow:inset 0 0 0 1px #ff8754}
+}
+@media(max-width:700px){
+ #contact :is(input,textarea,select){font-size:16px}
+ #contact form{gap:19px}
+ .filters select{padding-left:11px;font-size:13px}
+}
+html{scroll-padding-top:72px}
+.hero nav a[aria-current]:after,.hero nav a:focus-visible:after{transform:scaleX(1)}
+.hero header.solid{height:72px;background:#090a0c}
+.hero .panel nav a{border-bottom:1px solid #ffffff1f;padding:15px 0}
+.hero .panel nav a[aria-current]{color:#ff8855}
+.hero .panel nav a:after{bottom:0}
+@media(max-width:800px){
+ html{scroll-padding-top:62px}
+ .hero header.solid{height:62px}
+ #contact .scene{order:2;aspect-ratio:1.75}
+ #services .scene{grid-row:auto;order:2}
+}
+@media(max-height:480px){html{scroll-padding-top:54px}.hero header.solid{height:54px}}
+
+
+/* Campaign and navigation actions */
+.action{
+ --disc:36px;
+ display:inline-flex;align-items:center;justify-content:center;gap:18px;
+ min-height:clamp(52px,4vw,64px);padding:7px 26px;
+ border-radius:999px;font:650 clamp(14px,1.05vw,18px)/1.25 var(--body);
+ letter-spacing:-.015em;white-space:nowrap;
+ transition:transform .32s,background-color .32s,color .32s,box-shadow .32s;
+}
+.action:has(.arrow){padding-inline:24px 8px}
+.primary{
+ background:#ff681f;color:#160b04;
+ box-shadow:inset 0 1px 0 #ffffff5c,inset 0 -1px 0 #9d340a40,0 5px 16px #ff5c1a16;
+}
+.arrow{flex:none;transition:rotate .32s,transform .32s,background .32s,color .32s}
+.action .arrow{
+ width:var(--disc);height:var(--disc);padding:calc(var(--disc)*.24);
+ background:var(--carbon);color:white;border-radius:50%;
+}
+.action.book{border:1px solid #ffffff85;color:white;background:#08090b40;backdrop-filter:blur(8px)}
+.action.sandbox{--disc:30px;min-height:44px;font-size:14px;gap:14px;padding:6px 7px 6px 20px}
+.sandbox .arrow{rotate:-45deg}
+.action.more{display:flex;width:max-content;margin:44px auto 0;background:var(--carbon);color:white}
+.more .arrow{background:#ffffff20}
+.more[aria-expanded=true] .arrow{rotate:-90deg}
+#contact form .action{font-size:16px;justify-content:space-between;padding-left:26px}
+.action:disabled{cursor:progress;opacity:.75}
+.groups button{border-radius:999px;padding-inline:17px;font-weight:550}
+.groups button[aria-pressed=true]{display:inline-flex;gap:9px;align-items:center}
+.groups button[aria-pressed=true]:before{content:'';height:6px;width:6px;border-radius:50%;background:var(--orange)}
+.filters button{background:#edeff2;border:0}
+.cartext>div button,.service div button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;transition:color .25s,background .25s}
+.cartext>div button:last-child{background:var(--graphite);color:white;border-radius:999px;padding:9px 15px}
+.cartext .arrow:not(.action .arrow),.service .arrow{width:16px}
+.cartext>div button:first-child .arrow{rotate:-45deg}
+.heart,.details .close,.switches button,.service>button span,.hero .close{transition:transform .28s,background-color .28s,color .28s,box-shadow .28s}
+.heart,.details .close,.hero .close{box-shadow:0 4px 12px #08090b18}
+.heart[aria-pressed=true]{background:#fff3ec}
+.switches button{width:48px;height:48px}
+.switches button:first-child .arrow{rotate:180deg}
+.service>button span,.lifestyles .arrow,.hero .close{
+ display:grid;place-items:center;flex:none;border-radius:50%;
+}
+.service>button span{width:34px;height:34px;background:#e9ebef;font:400 21px var(--body)}
+.service>button[aria-expanded=true] span{color:white;background:var(--graphite)}
+.lifestyles span{display:flex;align-items:center;justify-content:space-between;width:100%}
+.lifestyles .arrow{width:40px;height:40px;border:1px solid #ffffff80;padding:9px;rotate:-45deg;background:#09090926}
+.hero .close{background:#ffffff12}
+footer :is(button,a){transition:color .25s}
+@media(hover:hover){
+ .action:not(:disabled):hover{transform:translateY(-2px)}
+ .primary:hover{background:#ff803f;box-shadow:0 8px 24px #ff5c1a38}
+ .book:hover{background:white;color:var(--carbon)}
+ .primary:hover .arrow{background:white;color:black}
+ .sandbox:hover .arrow,.lifestyles button:hover .arrow{rotate:0deg}
+ .more:hover .arrow,.lifestyles button:hover .arrow,.cartext>div button:last-child:hover,.service>button:hover span{background:var(--orange);color:#090909}
+ .heart:hover,.switches button:hover{transform:scale(1.08)}
+ .close:hover{transform:rotate(90deg)}
+ .service div button:hover .arrow{transform:translateX(4px)}
+}
+.action:active,.groups button:active,.heart:active,.switches button:active{transform:scale(.97)}
+@media(max-width:1200px){
+ .cartext>div{gap:6px}
+ .cartext>div button:last-child{padding-inline:12px}
+}
+@media(max-width:1050px){
+ .action{--disc:32px;min-height:46px;font-size:13px;gap:10px;padding:6px 17px}
+ .action:has(.arrow){padding-inline:17px 7px}
+}
+@media(max-width:640px){
+ .action.sandbox{--disc:26px;min-height:38px;font-size:12px;gap:8px;padding:5px 6px 5px 13px}
+ .groups button{padding-inline:12px}
+ .actions .action{padding-inline:10px;gap:7px}
+ .actions .primary{padding-inline:14px 6px;justify-content:space-between}
+}
+@media(max-width:380px),(max-height:660px) and (max-aspect-ratio:11/10){
+ .actions .action{--disc:28px;min-height:40px}
+ .cartext>div button:first-child .arrow{display:none}
+}
+@media(max-width:360px){.action.sandbox .arrow{display:none}.action.sandbox{padding:6px 12px}}
+@media(max-height:550px) and (min-aspect-ratio:11/10){
+ .actions .action,.action.sandbox{--disc:26px;min-height:38px;font-size:12px;padding-block:4px}
+}

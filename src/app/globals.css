@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --carbon:#08090B;
+  --graphite:#15171B;
+  --orange:#FF5C1A;
+  --arctic:#F7F8FA;
+  --silver:#A6ABB3;
+  --white:#FFFFFF;
+  --display:"Manrope Variable",sans-serif;
+  --body:"Inter Variable",sans-serif;
+  --gutter:clamp(1.25rem,6vw,9rem);
+  color-scheme:dark;
+}
+body {background:var(--carbon);color:var(--arctic);font-family:var(--body)}
+h1,h2,h3 {font:750 clamp(2rem,6vw,7rem)/1.05 var(--display);letter-spacing:-.055em}
+:focus-visible {outline:3px solid var(--orange);outline-offset:5px}
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .media-track {height:var(--distance)}
+  .media-stage {position:sticky;top:0}
+}
+.media-stage {height:100vh;height:100svh;overflow:clip;isolation:isolate}
+.media-stage canvas,.media-stage img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
